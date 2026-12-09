@@ -99,9 +99,12 @@ public final class MainActivity extends Activity {
                 + "网页由长歌维护，内容直接加载自：\n" + SITE
                 + "\n\n网站源码：\nhttps://github.com/Qishihe/longsong-chd-charger\n"
                 + "原网站源码采用 MPL-2.0。本 APK 未内置网站源码。\n\n"
+                + "Android 项目：\nhttps://github.com/zdzzsc/chd-charge-android\n\n"
                 + "联网打开或刷新即可获取网站新版，无需重装 APK。"
                 + "应用内的凭证、收藏及充电记录与手机浏览器各自保存。")
             .setPositiveButton("知道了", null)
+            .setNegativeButton("项目源码", (dialog, which) -> openExternal(
+                Uri.parse("https://github.com/zdzzsc/chd-charge-android")))
             .setNeutralButton("浏览器打开", (dialog, which) -> openExternal(Uri.parse(SITE)))
             .show());
         toolbar.addView(about);
