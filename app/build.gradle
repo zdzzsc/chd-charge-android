@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+def hasReleaseKey = System.getenv('ANDROID_KEYSTORE_PATH') != null
+
+android {
+    namespace 'io.github.chdcharger.app'
+    compileSdk 35
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId 'io.github.chdcharger.app'
+        minSdk 26
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('APP_VERSION_CODE') ?: '1')
+        versionName System.getenv('APP_VERSION_NAME') ?: '1.0.0'
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseKey) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
